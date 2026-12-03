@@ -1,0 +1,8 @@
+{
+  "name": "nexora-career-os",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NEXORA AI Career Operating System",
+  "scripts": {"start": "node server.js"},
+  "dependencies": {"express": "^4.21.2"}
+}
