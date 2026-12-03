@@ -1,3 +1,14 @@
+ROHITHREDDY2008
+ROHITHREDDY2008
+Add files via upload
+bd54372
+ · 
+26 minutes ago
+
+Code
+
+Blame
+20 lines (20 loc) · 1.57 KB
 const express = require('express');
 const path = require('path');
 const app = express();
@@ -18,3 +29,12 @@ app.post('/api/ai', async (req,res) => {
 });
 const port = process.env.PORT || 3000;
 app.listen(port,()=>console.log(`NEXORA running at http://localhost:${port}`));
+‎response‎
+5 ReferencesSearch
+
+‎In this file‎
+    const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(key), {
+    const data = await response.json();
+    if (!response.ok) return res.status(response.status).json({error:data.error?.message||'Gemini request failed'});
+    if (!response.ok) return res.status(response.status).json({error:data.error?.message||'Gemini request failed'});
+    res.json({text:data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('\n')||'No response returned.'});
